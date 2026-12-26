@@ -1,18 +1,11 @@
 name: Refresh Monochrome Profile Cards
 
-# Loop safety: bot commits only touch README.md, profile/dist/**, and profile/data/stats.json,
-# all excluded below so scheduled or push-triggered commits never trigger an infinite loop.
+# Runs on a daily schedule and manual dispatch only (no `push` trigger) so automated bot
+# commits never immediately race with local commits and cause `git push` rejections.
 on:
   schedule:
     - cron: "37 1 * * *" # daily UTC refresh at an odd minute
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "profile/**"
-      - ".github/workflows/profile.yml"
-      - "!profile/dist/**"
-      - "!profile/data/stats.json"
 
 permissions:
   contents: write
