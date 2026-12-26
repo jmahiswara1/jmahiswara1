@@ -4,6 +4,15 @@ import { USER_META, CONTRIB_YEAR, CONTRIB_RECENT, REPOS_PAGE } from "./queries.m
 
 const iso = (d) => d.toISOString();
 
+const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function fmtMonthYear(isoStr) {
+  if (!isoStr) return null;
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return null;
+  return `${MON3[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
 async function collectWakaTime(wkConfig) {
   const shareUrl = process.env.WAKATIME_SHARE_JSON || wkConfig?.shareJson;
   if (!shareUrl) return null;
@@ -18,10 +27,16 @@ async function collectWakaTime(wkConfig) {
         .filter((x) => x?.name && x.percent > 0)
         .slice(0, 4)
         .map((x) => ({ name: x.name, pct: Math.round(x.percent) }));
+    const inclOtherSec = Number(d.grand_total?.total_seconds_including_other_language || 0);
+    const sinceFromStart = fmtMonthYear(d.range?.start);
     return {
       hours: Math.round(totalSec / 3600),
-      dailyAvg: d.human_readable_daily_average || null,
-      since: wkConfig?.since || d.human_readable_range || "all time",
+      totalInclOther: inclOtherSec ? Math.round(inclOtherSec / 3600) : null,
+      dailyAvg: d.human_readable_daily_average || d.grand_total?.human_readable_daily_average || null,
+      bestDay: d.best_day?.text ? { date: d.best_day.date || null, text: d.best_day.text } : null,
+      activeDays: d.range?.days_minus_holidays ?? null,
+      totalDays: d.range?.days_including_holidays ?? null,
+      since: sinceFromStart || wkConfig?.since || d.human_readable_range || "all time",
       languages: norm(d.languages),
       editors: norm(d.editors),
       os: norm(d.operating_systems),
