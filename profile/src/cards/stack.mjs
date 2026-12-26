@@ -23,7 +23,7 @@ export function tiles({ profile }) {
       group: "stack",
       index: "04 /",
       title: "Tech stack & daily tools",
-      right: `${allLabels.length} monochrome tools · zero external assets`,
+      right: `${allLabels.length} tools that I use`,
     }),
     {
       key: "stack",

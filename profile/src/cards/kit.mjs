@@ -37,26 +37,35 @@ export function starGlyph(x, y, fill, s = 11) {
   return `<path transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(s / 24).toFixed(4)})" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="${fill}"/>`;
 }
 
-// Compact monochrome pill badge sized from opentype advance width + exact 0.08em label tracking
-// and browser subpixel buffer so trailing padding always stays symmetric.
+// Compact monochrome pill badge with true horizontal and vertical optical centering.
 export function pill(x, y, str, { bg, stroke, fg, size = 10.5, h = 24, px = 11, dot = null } = {}) {
   const upper = String(str).toUpperCase();
   // label() renders at 0.08em tracking while width("mono") uses TRACK.mono (0.05em).
   const extraTrack = 0.03 * size * Math.max(0, upper.length - 1);
-  // Subtle browser hinting/kerning safety margin proportional to string length
-  const safety = Math.ceil(upper.length * 0.18 + 2);
-  const tw = width(upper, "mono", size) + extraTrack + safety;
-  const dotSpace = dot ? 14 : 0;
-  const padRight = px + 2;
-  const pw = Math.ceil(px + dotSpace + tw + padRight);
-  let out = sq(x, y, pw, h, { r: "pill", fill: bg, stroke, sw: stroke ? 1 : 0 });
-  if (dot) {
-    const cx = x + px + 3;
-    const cy = y + h / 2;
-    out += `<circle cx="${cx}" cy="${cy}" r="3" fill="${dot}" class="pulse"/>`;
-    out += `<circle cx="${cx}" cy="${cy}" r="3" fill="${dot}"/>`;
+  const tw = width(upper, "mono", size) + extraTrack;
+  const textY = y + h / 2 + size * 0.36;
+
+  if (!dot) {
+    const pw = Math.ceil(tw + px * 2 + 4);
+    let out = sq(x, y, pw, h, { r: "pill", fill: bg, stroke, sw: stroke ? 1 : 0 });
+    // +0.04 * size compensates for trailing SVG letter-spacing (0.08em) after the final glyph
+    out += label(x + pw / 2 + 0.04 * size, textY, upper, { fill: fg, size, anchor: "middle" });
+    return { svg: out, w: pw };
   }
-  out += label(x + px + dotSpace, y + h / 2 + size * 0.35, upper, { fill: fg, size });
+
+  const dotR = 3;
+  const dotGap = 7;
+  const safety = Math.ceil(upper.length * 0.12 + 2);
+  const groupW = dotR * 2 + dotGap + tw + safety;
+  const pw = Math.ceil(groupW + px * 2);
+  const startX = x + (pw - groupW) / 2;
+  const cx = startX + dotR;
+  const cy = y + h / 2;
+
+  let out = sq(x, y, pw, h, { r: "pill", fill: bg, stroke, sw: stroke ? 1 : 0 });
+  out += `<circle cx="${cx}" cy="${cy}" r="${dotR}" fill="${dot}" class="pulse"/>`;
+  out += `<circle cx="${cx}" cy="${cy}" r="${dotR}" fill="${dot}"/>`;
+  out += label(startX + dotR * 2 + dotGap, textY, upper, { fill: fg, size });
   return { svg: out, w: pw };
 }
 
