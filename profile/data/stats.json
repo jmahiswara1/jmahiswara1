@@ -1,16 +1,16 @@
 {
-  "collectedAt": "2026-12-26T15:43:01.010Z",
+  "collectedAt": "2026-12-26T15:43:47.850Z",
   "login": "jmahiswara1",
   "createdYear": 2024,
   "followers": 4,
   "following": 6,
   "allTime": {
-    "contributions": 1996,
-    "commits": 1878,
-    "prs": 60,
+    "contributions": 1997,
+    "commits": 1767,
+    "prs": 117,
     "issues": 2,
-    "reviews": 0,
-    "restricted": 803
+    "reviews": 3,
+    "restricted": 0
   },
   "yearly": [
     {
@@ -23,11 +23,11 @@
     },
     {
       "year": 2026,
-      "count": 1895
+      "count": 1896
     }
   ],
   "recent": {
-    "total": 1895,
+    "total": 1896,
     "weeks": [
       [
         {
@@ -1956,7 +1956,7 @@
         },
         {
           "date": "2026-12-26",
-          "count": 20,
+          "count": 21,
           "weekday": 6
         }
       ]
