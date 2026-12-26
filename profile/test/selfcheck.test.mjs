@@ -91,8 +91,11 @@ test("generated SVGs are 100% achromatic monochrome, self-contained, accessible,
     assert.match(svg, /<title>[^<]+<\/title>/, `${f} missing <title>`);
     // prefers-reduced-motion compliance
     assert.match(svg, /@media \(prefers-reduced-motion:reduce\)/, `${f} missing reduced-motion rule`);
-    // Self-contained: no external image/font/script refs
-    assert.doesNotMatch(svg, /<script|<image|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i, `${f} contains external or unsafe tag`);
+    // Self-contained: no scripts, no external http(s) URLs, and any <image> must be inline base64 data URI
+    assert.doesNotMatch(svg, /<script|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i, `${f} contains external or unsafe tag`);
+    for (const m of svg.matchAll(/<image\b[^>]*>/gi)) {
+      assert.match(m[0], /href="data:image\/(png|webp);base64,/, `${f} has non-embedded <image>`);
+    }
     // 100% Achromatic monochrome check: every #RRGGBB hex color must satisfy R === G === B
     for (const [, hex] of svg.matchAll(/#([0-9a-fA-F]{6})\b/g)) {
       const r = hex.slice(0, 2).toLowerCase();

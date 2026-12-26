@@ -37,10 +37,12 @@ export function starGlyph(x, y, fill, s = 11) {
   return `<path transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(s / 24).toFixed(4)})" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="${fill}"/>`;
 }
 
-// Compact monochrome pill badge sized strictly from opentype advance width.
+// Compact monochrome pill badge sized strictly from opentype advance width (matching label() 0.08em tracking).
 export function pill(x, y, str, { bg, stroke, fg, size = 10.5, h = 24, px = 10, dot = null } = {}) {
-  const tw = width(String(str).toUpperCase(), "mono", size);
-  const dotSpace = dot ? 12 : 0;
+  const upper = String(str).toUpperCase();
+  // label() uses 0.08em tracking while TRACK.mono is 0.05em -> add +0.03em extra advance per gap
+  const tw = width(upper, "mono", size) + 0.03 * size * Math.max(0, upper.length - 1);
+  const dotSpace = dot ? 13 : 0;
   const pw = Math.ceil(tw + px * 2 + dotSpace);
   let out = sq(x, y, pw, h, { r: "pill", fill: bg, stroke, sw: stroke ? 1 : 0 });
   if (dot) {
@@ -49,7 +51,7 @@ export function pill(x, y, str, { bg, stroke, fg, size = 10.5, h = 24, px = 10, 
     out += `<circle cx="${cx}" cy="${cy}" r="3" fill="${dot}" class="pulse"/>`;
     out += `<circle cx="${cx}" cy="${cy}" r="3" fill="${dot}"/>`;
   }
-  out += label(x + px + dotSpace, y + h / 2 + size * 0.35, str, { fill: fg, size });
+  out += label(x + px + dotSpace, y + h / 2 + size * 0.35, upper, { fill: fg, size });
   return { svg: out, w: pw };
 }
 
