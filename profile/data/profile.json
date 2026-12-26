@@ -128,7 +128,7 @@
     {
       "id": "tools",
       "title": "Daily Tools",
-      "items": ["vscode", "git", "github", "figma", "postman", "docker", "vite", "pnpm", "terminal"]
+      "items": ["github", "git", "vscode", "antigravity", "figma", "postman", "androidstudio", "pnpm", "bun", "docker", "codex"]
     }
   ],
   "socials": [

@@ -134,6 +134,29 @@ export const TECH_ICONS = {
     svg: `<rect x="3" y="4.5" width="18" height="15" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.75"/>
       <path d="M7 9.5l3 2.5-3 2.5M12.5 14.5H17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`,
   },
+  antigravity: {
+    label: "Antigravity",
+    svg: `<path d="M5.5 18.5C8.5 14 10.4 5.5 12 5.5s3.5 8.5 6.5 13c-2.3-2.1-4.3-3.2-6.5-3.2s-4.2 1.1-6.5 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="11.2" r="1.4" fill="currentColor"/>`,
+  },
+  androidstudio: {
+    label: "Android Studio",
+    svg: `<circle cx="12" cy="6.2" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M10.7 8.1L6.2 19.5M13.3 8.1L17.8 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M6.8 14.2a7.2 7.2 0 0 0 10.4 0" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>`,
+  },
+  bun: {
+    label: "Bun",
+    svg: `<path d="M12 4.5c4.7 0 8.5 3.3 8.5 7.4 0 3.7-3.4 6.6-8.5 6.6s-8.5-2.9-8.5-6.6c0-4.1 3.8-7.4 8.5-7.4z" fill="none" stroke="currentColor" stroke-width="1.75"/>
+      <circle cx="9.2" cy="12" r="1.25" fill="currentColor"/>
+      <circle cx="14.8" cy="12" r="1.25" fill="currentColor"/>
+      <path d="M10.6 14.3c.4.6 2.4.6 2.8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+  },
+  codex: {
+    label: "Codex",
+    svg: `<path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6L12 3.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M9.5 9.5L7.2 12l2.3 2.5M14.5 9.5l2.3 2.5-2.3 2.5M12.8 8.8l-1.6 6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
 };
 
 export const SOCIAL_ICONS = {

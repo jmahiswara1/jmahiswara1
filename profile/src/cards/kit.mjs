@@ -37,13 +37,18 @@ export function starGlyph(x, y, fill, s = 11) {
   return `<path transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(s / 24).toFixed(4)})" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="${fill}"/>`;
 }
 
-// Compact monochrome pill badge sized strictly from opentype advance width (matching label() 0.08em tracking).
-export function pill(x, y, str, { bg, stroke, fg, size = 10.5, h = 24, px = 10, dot = null } = {}) {
+// Compact monochrome pill badge sized from opentype advance width + exact 0.08em label tracking
+// and browser subpixel buffer so trailing padding always stays symmetric.
+export function pill(x, y, str, { bg, stroke, fg, size = 10.5, h = 24, px = 11, dot = null } = {}) {
   const upper = String(str).toUpperCase();
-  // label() uses 0.08em tracking while TRACK.mono is 0.05em -> add +0.03em extra advance per gap
-  const tw = width(upper, "mono", size) + 0.03 * size * Math.max(0, upper.length - 1);
-  const dotSpace = dot ? 13 : 0;
-  const pw = Math.ceil(tw + px * 2 + dotSpace);
+  // label() renders at 0.08em tracking while width("mono") uses TRACK.mono (0.05em).
+  const extraTrack = 0.03 * size * Math.max(0, upper.length - 1);
+  // Subtle browser hinting/kerning safety margin proportional to string length
+  const safety = Math.ceil(upper.length * 0.18 + 2);
+  const tw = width(upper, "mono", size) + extraTrack + safety;
+  const dotSpace = dot ? 14 : 0;
+  const padRight = px + 2;
+  const pw = Math.ceil(px + dotSpace + tw + padRight);
   let out = sq(x, y, pw, h, { r: "pill", fill: bg, stroke, sw: stroke ? 1 : 0 });
   if (dot) {
     const cx = x + px + 3;

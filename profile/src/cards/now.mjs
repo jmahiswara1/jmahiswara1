@@ -34,17 +34,17 @@ function draw(now, latestRepo, t) {
       stroke: t.tileStroke,
       fg: t.muted,
       size: 9.5,
-      h: 24,
-      px: 10,
+      h: 26,
+      px: 12,
       dot: t.text,
     });
-    b += anim(p.svg, "fade", w - P - p.w, P - 4);
+    b += anim(p.svg, "fade", w - P - p.w, P - 5);
   }
 
-  b += anim(text(P, P + 54, truncate(now.headline, "displaySemi", 23, w - P * 2 - 54), { f: "displaySemi", size: 23, fill: t.text }), "rise");
+  b += anim(text(P, P + 56, truncate(now.headline, "displaySemi", 23, w - P * 2 - 54), { f: "displaySemi", size: 23, fill: t.text }), "rise");
 
   const lines = wrap(now.body, "regular", 13.8, w - P * 2 - 80, 2);
-  let ly = P + 84;
+  let ly = P + 86;
   for (const line of lines) {
     b += anim(text(P, ly, line, { f: "regular", size: 13.8, fill: t.muted }), "rise");
     ly += 21;
@@ -53,7 +53,7 @@ function draw(now, latestRepo, t) {
   b += anim(arrow(w - P - 28, h - P - 24, { fill: t.tile, stroke: t.tileStroke, color: t.text, s: 28 }), "pop");
 
   const decor =
-    deco(shapes.dots(w - 130, 56, 5, 3, 14, t.text, 1, 0.08), "fade", 0.1) +
+    deco(shapes.dots(w - 116, 72, 4, 2, 14, t.text, 1, 0.08), "fade", 0.1) +
     sq(P, h - 18, 48, 2, { r: "pill", fill: t.text, opacity: 0.25 });
 
   return { w, h, body: b, decor, bg: t.surface, stroke: t.stroke, title: `Now: ${now.headline}` };
