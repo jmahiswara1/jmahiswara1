@@ -19,8 +19,8 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <defs><clipPath id="card1"><path d="M25 0H859C881.75 0 884 2.25 884 25V33C884 55.75 881.75 58 859 58H25C2.25 58 0 55.75 0 33V25C0 2.25 2.25 0 25 0Z"/></clipPath></defs>
 <g transform="translate(8 8)">
-<path d="M25 0H859C881.75 0 884 2.25 884 25V33C884 55.75 881.75 58 859 58H25C2.25 58 0 55.75 0 33V25C0 2.25 2.25 0 25 0Z" fill="#141414" stroke="#282828" stroke-width="1"/>
+<path d="M25 0H859C881.75 0 884 2.25 884 25V33C884 55.75 881.75 58 859 58H25C2.25 58 0 55.75 0 33V25C0 2.25 2.25 0 25 0Z" fill="#EFEFEF" stroke="#DCDCDC" stroke-width="1"/>
 <g clip-path="url(#card1)"></g>
-<text x="28" y="33" font-family="MMono" font-size="10.5" fill="#8E8E8E" letter-spacing="0.08em">03 /</text><text x="74" y="35" font-family="MDisplaySemi" font-size="19" fill="#FAFAFA" letter-spacing="-0.02em">Recently shipped</text><text x="820" y="33" font-family="MMono" font-size="11" fill="#8E8E8E" text-anchor="end" letter-spacing="0.05em">auto-synced from GitHub</text><path d="M843 16H843A13 13 0 0 1 843 42H843A13 13 0 0 1 843 16Z" fill="#1C1C1C" stroke="#2B2B2B" stroke-width="1"/><path d="M838.58 33.42L847.42 24.58M840.57 24.58H847.42V31.43" fill="none" stroke="#FAFAFA" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="33" font-family="MMono" font-size="10.5" fill="#525252" letter-spacing="0.08em">03 /</text><text x="74" y="35" font-family="MDisplaySemi" font-size="19" fill="#0A0A0A" letter-spacing="-0.02em">Recently shipped</text><text x="820" y="33" font-family="MMono" font-size="11" fill="#525252" text-anchor="end" letter-spacing="0.05em">auto-synced from GitHub</text><path d="M843 16H843A13 13 0 0 1 843 42H843A13 13 0 0 1 843 16Z" fill="#0A0A0A"/><path d="M838.58 33.42L847.42 24.58M840.57 24.58H847.42V31.43" fill="none" stroke="#FAFAFA" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

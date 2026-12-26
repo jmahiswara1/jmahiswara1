@@ -79,6 +79,18 @@ export const THEMES = {
     ink: PAL.black,
     inverseBg: PAL.black,
     inverseFg: "#FAFAFA",
+    // Inverted high-contrast section headers (02–06) distinct from light content cards
+    header: {
+      bg: PAL.black,
+      stroke: "#262626",
+      fg: "#FAFAFA",
+      sub: "#B5B5B5",
+      faint: "#A3A3A3",
+      arrowBg: "#1C1C1C",
+      arrowStroke: "#2F2F2F",
+      arrowFg: "#FAFAFA",
+      deco: PAL.white,
+    },
   },
   dark: {
     name: "dark",
@@ -95,6 +107,18 @@ export const THEMES = {
     ink: "#FAFAFA",
     inverseBg: "#FAFAFA",
     inverseFg: PAL.black,
+    // Inverted high-contrast section headers (02–06) distinct from dark content cards
+    header: {
+      bg: "#EFEFEF",
+      stroke: "#DCDCDC",
+      fg: PAL.black,
+      sub: "#454545",
+      faint: "#525252",
+      arrowBg: PAL.black,
+      arrowStroke: null,
+      arrowFg: "#FAFAFA",
+      deco: PAL.black,
+    },
   },
 };
 

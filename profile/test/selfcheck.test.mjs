@@ -122,3 +122,29 @@ test("generated README.md references only existing SVGs, has zero duplicates/emo
     }
   }
 });
+
+test("section headers 02–06 adapt to Light/Dark and contrast distinctly from their content cards", async () => {
+  const bgOf = async (file) => {
+    const svg = await readFile(path.join(DIST_DIR, file), "utf8");
+    const m = svg.match(/<g transform="translate\(8 8\)">\s*<path d="[^"]+" fill="(#[0-9a-fA-F]{6})"/);
+    assert.ok(m, `missing background fill in ${file}`);
+    return m[1].toLowerCase();
+  };
+  const pairs = [
+    ["h-projects", "project-karsa"],
+    ["h-shipped", "repo-valora"],
+    ["h-stack", "stack"],
+    ["h-connect", "social-website"],
+    ["footer", "cta-website"],
+    ["footer", "cta-email"],
+  ];
+  for (const mode of ["light", "dark"]) {
+    for (const [hdr, body] of pairs) {
+      const hBg = await bgOf(`${hdr}-${mode}.svg`);
+      const bBg = await bgOf(`${body}-${mode}.svg`);
+      assert.notEqual(hBg, bBg, `${hdr}-${mode}.svg (${hBg}) must differ from ${body}-${mode}.svg (${bBg})`);
+    }
+  }
+  assert.notEqual(await bgOf("h-projects-light.svg"), await bgOf("h-projects-dark.svg"));
+  assert.notEqual(await bgOf("footer-light.svg"), await bgOf("footer-dark.svg"));
+});

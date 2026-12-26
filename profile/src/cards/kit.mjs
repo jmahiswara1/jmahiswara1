@@ -53,7 +53,7 @@ export function pill(x, y, str, { bg, stroke, fg, size = 10.5, h = 24, px = 10, 
   return { svg: out, w: pw };
 }
 
-// Minimal editorial section divider header tile (full width).
+// Editorial inverted section header tile (02–05): contrasts against its content tiles in both Light & Dark modes.
 export function sectionHeaderTile({ key, group, index, title, right, href }) {
   return {
     key,
@@ -63,20 +63,21 @@ export function sectionHeaderTile({ key, group, index, title, right, href }) {
     themed: true,
     alt: title,
     draw: (t) => {
+      const H = t.header;
       const w = W.full;
       const h = 58;
       const P = R.pad + 10;
       let b = "";
-      b += label(P, 33, index, { fill: t.faint, size: 10.5 });
-      b += text(P + 46, 35, title, { f: "displaySemi", size: 19, fill: t.text });
+      b += label(P, 33, index, { fill: H.faint, size: 10.5 });
+      b += text(P + 46, 35, title, { f: "displaySemi", size: 19, fill: H.fg });
       if (right) {
         const rx = href ? w - P - 36 : w - P;
-        b += text(rx, 33, right, { f: "mono", size: 11, fill: t.faint, anchor: "end" });
+        b += text(rx, 33, right, { f: "mono", size: 11, fill: H.faint, anchor: "end" });
       }
       if (href) {
-        b += arrow(w - P - 26, 16, { fill: t.tile, stroke: t.tileStroke, color: t.text, s: 26 });
+        b += arrow(w - P - 26, 16, { fill: H.arrowBg, stroke: H.arrowStroke, color: H.arrowFg, s: 26 });
       }
-      return { w, h, body: b, bg: t.surface, stroke: t.stroke, title, r: 20 };
+      return { w, h, body: b, bg: H.bg, stroke: H.stroke, title, r: 20 };
     },
   };
 }

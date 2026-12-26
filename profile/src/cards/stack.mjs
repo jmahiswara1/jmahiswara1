@@ -1,11 +1,11 @@
-// Tech Stack & Daily Tools Neutral Surface Tile (full width).
+// Tech Stack & Daily Tools Neutral Surface Tile (full width) paired with inverted 04 header tile.
 // Renders 100% self-generated monochrome icon + label chips with optical padding (better-ui)
 // and 2x inter-group vertical spacing (better-layout).
 import { text, label, anim, sq, delayed, shapes, deco } from "../render/svg.mjs";
 import { width } from "../render/fonts.mjs";
 import { R } from "../render/theme.mjs";
 import { TECH_ICONS, renderIcon } from "../icons.mjs";
-import { W } from "./kit.mjs";
+import { W, sectionHeaderTile } from "./kit.mjs";
 
 export function tiles({ profile }) {
   const groups = (profile.stack || [])
@@ -18,6 +18,13 @@ export function tiles({ profile }) {
 
   const allLabels = groups.flatMap((g) => g.items.map((id) => TECH_ICONS[id].label));
   return [
+    sectionHeaderTile({
+      key: "h-stack",
+      group: "stack",
+      index: "04 /",
+      title: "Tech stack & daily tools",
+      right: `${allLabels.length} monochrome tools · zero external assets`,
+    }),
     {
       key: "stack",
       slot: "full",
@@ -31,7 +38,7 @@ export function tiles({ profile }) {
 
 function draw(groups, t) {
   const w = W.full;
-  const P = R.pad + 14;
+  const P = R.pad + 12;
   const railW = 166;
   const contentX = P + railW;
   const contentW = w - contentX - P;
@@ -40,22 +47,8 @@ function draw(groups, t) {
   const chipGapY = 8;
   const groupGapY = 22; // >2x inner row gap (better-layout: group with space, not lines)
 
-  const totalCount = groups.reduce((acc, g) => acc + g.items.length, 0);
-
   let b = "";
-  b += anim(label(P, P + 12, "04 / STACK & WORKFLOW", { fill: t.faint, size: 10 }), "fade");
-  b += anim(text(P, P + 46, "Tech stack & daily tools", { f: "display", size: 28, fill: t.text }), "rise");
-  b += anim(
-    text(w - P, P + 42, `${totalCount} monochrome tools · zero external assets`, {
-      f: "mono",
-      size: 11,
-      fill: t.faint,
-      anchor: "end",
-    }),
-    "fade"
-  );
-
-  let y = P + 72;
+  let y = P;
   let k = 0;
 
   groups.forEach((group, gi) => {
@@ -92,7 +85,7 @@ function draw(groups, t) {
       chip += renderIcon(meta.svg, cx + 10, cy + 9, 16, t.text);
       chip += text(cx + 33, cy + 21.5, meta.label, { f: "semibold", size: 12.2, fill: t.text });
 
-      b += delayed(chip, "pop", 0.16 + k++ * 0.02);
+      b += delayed(chip, "pop", 0.12 + k++ * 0.018);
       cx += chipW + chipGapX;
     }
 
@@ -100,9 +93,7 @@ function draw(groups, t) {
   });
 
   const h = y - groupGapY + P;
-  const decor =
-    deco(shapes.rings(w - 28, h - 18, 36, t.text, 3, 18, 1, 0.05), "fade", 0.2) +
-    deco(shapes.dots(w - 132, 34, 4, 2, 14, t.text, 1, 0.09), "fade", 0.12);
+  const decor = deco(shapes.rings(w - 28, h - 18, 36, t.text, 3, 18, 1, 0.05), "fade", 0.15);
 
   return { w, h, body: b, decor, bg: t.surface, stroke: t.stroke, title: "Tech stack & daily tools" };
 }

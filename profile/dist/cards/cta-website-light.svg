@@ -19,10 +19,10 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <defs><clipPath id="card1"><path d="M25 0H259C281.75 0 284 2.25 284 25V45C284 67.75 281.75 70 259 70H25C2.25 70 0 67.75 0 45V25C0 2.25 2.25 0 25 0Z"/></clipPath></defs>
 <g transform="translate(8 8)">
-<path d="M25 0H259C281.75 0 284 2.25 284 25V45C284 67.75 281.75 70 259 70H25C2.25 70 0 67.75 0 45V25C0 2.25 2.25 0 25 0Z" fill="#0A0A0A" stroke="#292929" stroke-width="1"/>
+<path d="M25 0H259C281.75 0 284 2.25 284 25V45C284 67.75 281.75 70 259 70H25C2.25 70 0 67.75 0 45V25C0 2.25 2.25 0 25 0Z" fill="#F5F5F5" stroke="#E2E2E2" stroke-width="1"/>
 <g clip-path="url(#card1)"></g>
-<g class="fade" style="animation-delay:0.04s"><g transform="translate(20 25) scale(0.8333)" color="#FAFAFA"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
+<g class="fade" style="animation-delay:0.04s"><g transform="translate(20 25) scale(0.8333)" color="#0A0A0A"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
     <ellipse cx="12" cy="12" rx="3.8" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M3.8 12h16.4M5.5 7.5h13M5.5 16.5h13" fill="none" stroke="currentColor" stroke-width="1.35"/></g></g><g class="rise" style="animation-delay:0.08s"><text x="50" y="33" font-family="MDisplaySemi" font-size="15.5" fill="#FAFAFA" letter-spacing="-0.02em">Portfolio</text></g><g class="fade" style="animation-delay:0.11s"><text x="50" y="50" font-family="MMono" font-size="10" fill="#8A8A8A" letter-spacing="0.05em">jmahiswara.my.id</text></g><g class="pop" style="animation-delay:0.15s"><path d="M250 21H250A14 14 0 0 1 250 49H250A14 14 0 0 1 250 21Z" fill="#161616" stroke="#262626" stroke-width="1"/><path d="M245.24 39.76L254.76 30.24M247.38 30.24H254.76V37.62" fill="none" stroke="#FAFAFA" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M3.8 12h16.4M5.5 7.5h13M5.5 16.5h13" fill="none" stroke="currentColor" stroke-width="1.35"/></g></g><g class="rise" style="animation-delay:0.08s"><text x="50" y="33" font-family="MDisplaySemi" font-size="15.5" fill="#0A0A0A" letter-spacing="-0.02em">Portfolio</text></g><g class="fade" style="animation-delay:0.11s"><text x="50" y="50" font-family="MMono" font-size="10" fill="#616161" letter-spacing="0.05em">jmahiswara.my.id</text></g><g class="pop" style="animation-delay:0.15s"><path d="M250 21H250A14 14 0 0 1 250 49H250A14 14 0 0 1 250 21Z" fill="#FFFFFF" stroke="#E6E6E6" stroke-width="1"/><path d="M245.24 39.76L254.76 30.24M247.38 30.24H254.76V37.62" fill="none" stroke="#0A0A0A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>
 </svg>
