@@ -1,0 +1,69 @@
+name: Refresh Monochrome Profile Cards
+
+# Loop safety: bot commits only touch README.md, profile/dist/**, and profile/data/stats.json,
+# all excluded below so scheduled or push-triggered commits never trigger an infinite loop.
+on:
+  schedule:
+    - cron: "37 1 * * *" # daily UTC refresh at an odd minute
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - ".github/workflows/profile.yml"
+      - "!profile/dist/**"
+      - "!profile/data/stats.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PROFILE_TOKEN || github.token }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: profile/package-lock.json
+
+      - name: Install dependencies
+        working-directory: profile
+        run: npm ci
+
+      - name: Generate monochrome SVG tiles & README
+        working-directory: profile
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+          WAKATIME_SHARE_JSON: ${{ secrets.WAKATIME_SHARE_JSON }}
+        run: npm run generate
+
+      - name: Run self-check tests
+        working-directory: profile
+        run: npm test
+
+      - name: Commit and push if changed
+        run: |
+          git add -A README.md profile/dist profile/data/stats.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh monochrome profile cards"
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "Push failed, rebasing (attempt $i)..."
+            git pull --rebase
+          done
+          git push

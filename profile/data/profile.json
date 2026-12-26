@@ -1,0 +1,171 @@
+{
+  "name": "Gadang Jatu Mahiswara",
+  "handle": "jmahiswara1",
+  "headline": "Fullstack Developer & Motion-Minded UI Builder",
+  "tagline": "Crafting responsive React, TanStack, Laravel & Flutter products with crisp architecture and deliberate motion.",
+  "location": "Surabaya, Indonesia",
+  "availability": "Open to internship & collaboration",
+  "now": {
+    "status": "Open to internship & collaboration",
+    "headline": "Building full-stack web & mobile interfaces with motion craft",
+    "body": "Informatics Engineering student at State University of Surabaya. Shipping React, TanStack, Laravel, Flutter, and AI-assisted web products with clean architecture."
+  },
+  "experience": [
+    {
+      "role": "Web Developer Intern",
+      "company": "Mahreen Indonesia",
+      "start": "2026-06",
+      "end": "2026-08",
+      "highlights": [
+        "Full-stack web apps from frontend UI to backend & DB",
+        "Maintained scalable production features for clients"
+      ]
+    },
+    {
+      "role": "Gen AI Engineer Intern",
+      "company": "PT Pranala Digital Transmaritim",
+      "start": "2026-04",
+      "end": "2026-07",
+      "highlights": [
+        "Built RAG chatbot over maritime PDF regulations",
+        "Handled chunking, hybrid retrieval & deployment"
+      ]
+    },
+    {
+      "role": "Frontend Developer Intern",
+      "company": "Coin Labs",
+      "start": "2026-04",
+      "end": "2026-06",
+      "highlights": [
+        "Built TypeScript frontend features & UI flows",
+        "Shipped responsive, maintainable web interfaces"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Sc. Informatics Engineering · GPA 3.74",
+      "school": "State University of Surabaya",
+      "year": "2023–Present"
+    },
+    {
+      "degree": "MSIB Frontend & Backend with AI",
+      "school": "Asah led by Dicoding",
+      "year": "2025–2026"
+    },
+    {
+      "degree": "Natural Sciences (MIPA)",
+      "school": "SMAN 2 Pare, Kediri",
+      "year": "2020–2023"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "karsa",
+      "name": "Karsa",
+      "repo": "jmahiswara1/Karsa",
+      "url": "https://karsa.gdg.my.id/",
+      "tag": "AI Productivity",
+      "description": "AI-powered personal productivity assistant for calm planning and task management."
+    },
+    {
+      "slug": "apexia",
+      "name": "Apexia",
+      "repo": "jmahiswara1/apexia-landing",
+      "url": "https://getapexia.gdg.my.id",
+      "tag": "Web App",
+      "description": "Tournament maker and bracket management platform built for seamless event flows."
+    },
+    {
+      "slug": "mediflow",
+      "name": "MediFlow",
+      "repo": "jmahiswara1/MediFlow",
+      "url": "https://mediflow.gdg.my.id",
+      "tag": "Predictive UI",
+      "description": "Medical stock monitoring and distribution prediction dashboard."
+    },
+    {
+      "slug": "bki-rag",
+      "name": "BKI Hull RAG",
+      "repo": "jmahiswara1/bki-rag-chatbot",
+      "url": "https://github.com/jmahiswara1/bki-rag-chatbot",
+      "tag": "Gen AI · CLI",
+      "description": "Bilingual hybrid-search RAG CLI for BKI Rules for Hull 2026 specifications."
+    },
+    {
+      "slug": "signatureink",
+      "name": "SignatureInk",
+      "repo": "jmahiswara1/SignatureInk",
+      "url": "https://signatureink.vercel.app",
+      "tag": "Creative Tool",
+      "description": "Digital signature studio with ink simulation and PNG, JPG, and PDF export."
+    },
+    {
+      "slug": "invoice",
+      "name": "InvoICE",
+      "repo": "jmahiswara1/InvoICE",
+      "url": "https://github.com/jmahiswara1/InvoICE",
+      "tag": "Desktop · Tauri",
+      "description": "Offline-first invoicing app built with Tauri 2.0, React, TypeScript, and SQLite."
+    }
+  ],
+  "projects_auto": {
+    "enabled": true,
+    "limit": 6,
+    "exclude": ["jmahiswara1", "mahreenindonesia"]
+  },
+  "stack": [
+    {
+      "id": "frontend",
+      "title": "Frontend & Mobile",
+      "items": ["react", "tanstack", "typescript", "flutter", "tailwindcss", "framer", "gsap"]
+    },
+    {
+      "id": "backend",
+      "title": "Backend & Data",
+      "items": ["laravel", "nodejs", "express", "postgresql", "mysql", "restapi"]
+    },
+    {
+      "id": "tools",
+      "title": "Daily Tools",
+      "items": ["vscode", "git", "github", "figma", "postman", "docker", "vite", "pnpm", "terminal"]
+    }
+  ],
+  "socials": [
+    {
+      "key": "website",
+      "label": "Portfolio",
+      "handle": "jmahiswara.my.id",
+      "href": "https://jmahiswara.my.id"
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/gadangmahiswara",
+      "href": "https://linkedin.com/in/gadangmahiswara"
+    },
+    {
+      "key": "instagram",
+      "label": "Instagram",
+      "handle": "@jmahiswaraa",
+      "href": "https://instagram.com/jmahiswaraa"
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "handle": "gadangjatumahiswara",
+      "href": "mailto:gadangjatumahiswara@gmail.com"
+    }
+  ],
+  "links": {
+    "website": "https://jmahiswara.my.id",
+    "gravatar": "https://jmahiswara.pro",
+    "linkedin": "https://linkedin.com/in/gadangmahiswara",
+    "email": "mailto:gadangjatumahiswara@gmail.com"
+  },
+  "wakatime": {
+    "url": null,
+    "shareJson": null,
+    "since": "all time"
+  }
+}
