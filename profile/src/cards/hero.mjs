@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { text, label, anim, shapes, deco } from "../render/svg.mjs";
 import { fit, wrap } from "../render/fonts.mjs";
 import { ANCHOR, R } from "../render/theme.mjs";
-import { W, arrow, pill } from "./kit.mjs";
+import { W, arrow } from "./kit.mjs";
 
 const C = ANCHOR.obsidian;
 const ASSETS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "assets");
@@ -40,7 +40,7 @@ export function tiles({ profile }) {
 
 function draw(profile) {
   const w = W.full;
-  const h = 304;
+  const h = 286;
   const P = R.pad + 16;
   const portrait = loadPortraitDataUri();
 
@@ -50,33 +50,21 @@ function draw(profile) {
 
   let b = "";
 
-  // Top row: editorial index + pulsing availability pill on the left rail
-  b += anim(label(P, P + 11, "01 / GITHUB PROFILE · MONOCHROME EDITION", { fill: C.faint, size: 10 }), "fade");
-  if (profile.availability) {
-    const badge = pill(0, 0, profile.availability, {
-      bg: C.tile,
-      stroke: C.tileStroke,
-      fg: C.fg,
-      size: 9.5,
-      h: 24,
-      px: 11,
-      dot: C.accent,
-    });
-    b += anim(badge.svg, "fade", P, P + 24);
-  }
+  // Top row: editorial index
+  b += anim(label(P, P + 12, "01 / GITHUB PROFILE", { fill: C.faint, size: 10 }), "fade");
 
   // Main display name
-  const nameY = P + 106;
+  const nameY = P + 80;
   const nameSize = fit(profile.name, "display", 49, leftMaxW, 32);
   b += anim(text(P, nameY, profile.name, { f: "display", size: nameSize, fill: C.fg }), "rise");
 
   // Headline & capped-measure tagline
-  b += anim(text(P, nameY + 32, profile.headline, { f: "semibold", size: 16.5, fill: C.sub }), "rise");
+  b += anim(text(P, nameY + 34, profile.headline, { f: "semibold", size: 16.5, fill: C.sub }), "rise");
   const tagLines = wrap(profile.tagline, "regular", 13.8, Math.min(530, leftMaxW), 2);
-  let ty = nameY + 58;
+  let ty = nameY + 62;
   for (const line of tagLines) {
     b += anim(text(P, ty, line, { f: "regular", size: 13.8, fill: C.faint }), "rise");
-    ty += 20;
+    ty += 21;
   }
 
   // Bottom metadata strip spanning the left editorial column
@@ -95,7 +83,7 @@ function draw(profile) {
 
   // Right-side studio backdrop + portrait cutout (inside card clip-path so bottom & right edges stay razor-clean)
   const stageCx = w - 146;
-  const stageCy = 152;
+  const stageCy = 144;
   let decor =
     `<defs>` +
     `<radialGradient id="heroGlow" cx="50%" cy="46%" r="54%">` +

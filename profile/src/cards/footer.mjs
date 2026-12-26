@@ -35,13 +35,13 @@ export function tiles({ profile }) {
       draw: (t) => drawCta({ title: "Portfolio", sub: "jmahiswara.my.id", icon: "website", primary: false, t }),
     },
     {
-      key: "cta-linkedin",
+      key: "cta-profile",
       slot: "third",
       group: "footer",
-      href: links.linkedin,
+      href: links.gravatar || "https://jmahiswara.pro",
       themed: true,
-      alt: "Connect on LinkedIn",
-      draw: (t) => drawCta({ title: "LinkedIn", sub: "in/gadangmahiswara", icon: "linkedin", primary: false, t }),
+      alt: "Visit jmahiswara.pro",
+      draw: (t) => drawCta({ title: "Profile Card", sub: "jmahiswara.pro", icon: "card", primary: false, t }),
     },
   ];
 }

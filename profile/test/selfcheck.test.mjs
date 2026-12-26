@@ -137,7 +137,7 @@ test("section headers 02–06 adapt to Light/Dark and contrast distinctly from t
     ["h-projects", "project-karsa"],
     ["h-shipped", "repo-valora"],
     ["h-stack", "stack"],
-    ["h-connect", "social-website"],
+    ["h-connect", "social-tiktok"],
     ["footer", "cta-website"],
     ["footer", "cta-email"],
   ];

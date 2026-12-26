@@ -172,6 +172,11 @@ export const SOCIAL_ICONS = {
   email: `<rect x="3" y="5" width="18" height="14" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.75"/>
     <path d="M4.2 6.8L12 13l7.8-6.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`,
   github: TECH_ICONS.github.svg,
+  tiktok: `<path d="M13.5 4v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.5 4c.4 2.5 2.2 4.2 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`,
+  card: `<rect x="3.5" y="5" width="17" height="14" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.75"/>
+    <circle cx="9" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M6.5 16c.5-1.5 1.5-2.2 2.5-2.2s2 .7 2.5 2.2M13.8 10h4M13.8 13.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
 };
 
 export function renderIcon(svgInner, x, y, size, color) {
