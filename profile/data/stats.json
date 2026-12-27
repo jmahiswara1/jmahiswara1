@@ -1,16 +1,16 @@
 {
-  "collectedAt": "2026-12-26T15:43:01.010Z",
+  "collectedAt": "2026-12-27T07:45:12.193Z",
   "login": "jmahiswara1",
   "createdYear": 2024,
   "followers": 4,
   "following": 6,
   "allTime": {
-    "contributions": 1996,
-    "commits": 1878,
-    "prs": 60,
+    "contributions": 2000,
+    "commits": 1770,
+    "prs": 117,
     "issues": 2,
-    "reviews": 0,
-    "restricted": 803
+    "reviews": 3,
+    "restricted": 0
   },
   "yearly": [
     {
@@ -23,19 +23,12 @@
     },
     {
       "year": 2026,
-      "count": 1895
+      "count": 1899
     }
   ],
   "recent": {
-    "total": 1895,
+    "total": 1899,
     "weeks": [
-      [
-        {
-          "date": "2025-12-27",
-          "count": 0,
-          "weekday": 6
-        }
-      ],
       [
         {
           "date": "2025-12-28",
@@ -1956,8 +1949,15 @@
         },
         {
           "date": "2026-12-26",
-          "count": 20,
+          "count": 24,
           "weekday": 6
+        }
+      ],
+      [
+        {
+          "date": "2026-12-27",
+          "count": 0,
+          "weekday": 0
         }
       ]
     ]
@@ -1972,7 +1972,7 @@
       {
         "edges": [
           {
-            "size": 96108,
+            "size": 106412,
             "node": {
               "name": "JavaScript"
             }
