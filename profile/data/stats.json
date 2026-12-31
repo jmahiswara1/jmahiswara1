@@ -1,13 +1,13 @@
 {
-  "collectedAt": "2026-12-30T08:35:11.527Z",
+  "collectedAt": "2026-12-31T08:33:28.090Z",
   "login": "jmahiswara1",
   "createdYear": 2024,
   "followers": 4,
   "following": 6,
   "allTime": {
-    "contributions": 2011,
-    "commits": 1781,
-    "prs": 117,
+    "contributions": 2038,
+    "commits": 1802,
+    "prs": 123,
     "issues": 2,
     "reviews": 3,
     "restricted": 0
@@ -23,18 +23,13 @@
     },
     {
       "year": 2026,
-      "count": 1910
+      "count": 1937
     }
   ],
   "recent": {
-    "total": 1910,
+    "total": 1937,
     "weeks": [
       [
-        {
-          "date": "2025-12-31",
-          "count": 0,
-          "weekday": 3
-        },
         {
           "date": "2026-01-01",
           "count": 0,
@@ -350,7 +345,7 @@
       [
         {
           "date": "2026-03-01",
-          "count": 15,
+          "count": 14,
           "weekday": 0
         },
         {
@@ -1956,16 +1951,21 @@
         },
         {
           "date": "2026-12-30",
-          "count": 0,
+          "count": 23,
           "weekday": 3
+        },
+        {
+          "date": "2026-12-31",
+          "count": 5,
+          "weekday": 4
         }
       ]
     ]
   },
   "repos": {
-    "total": 137,
+    "total": 138,
     "public": 80,
-    "private": 57,
+    "private": 58,
     "stars": 8,
     "forks": 0,
     "publicLanguages": [
