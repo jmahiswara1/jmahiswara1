@@ -1,12 +1,12 @@
 {
-  "collectedAt": "2026-12-31T08:33:28.090Z",
+  "collectedAt": "2027-01-01T08:54:17.754Z",
   "login": "jmahiswara1",
   "createdYear": 2024,
   "followers": 4,
   "following": 6,
   "allTime": {
-    "contributions": 2038,
-    "commits": 1802,
+    "contributions": 2012,
+    "commits": 1776,
     "prs": 123,
     "issues": 2,
     "reviews": 3,
@@ -23,18 +23,17 @@
     },
     {
       "year": 2026,
-      "count": 1937
+      "count": 1907
+    },
+    {
+      "year": 2027,
+      "count": 4
     }
   ],
   "recent": {
-    "total": 1937,
+    "total": 1911,
     "weeks": [
       [
-        {
-          "date": "2026-01-01",
-          "count": 0,
-          "weekday": 4
-        },
         {
           "date": "2026-01-02",
           "count": 0,
@@ -323,7 +322,7 @@
         },
         {
           "date": "2026-02-25",
-          "count": 13,
+          "count": 14,
           "weekday": 3
         },
         {
@@ -338,14 +337,14 @@
         },
         {
           "date": "2026-02-28",
-          "count": 2,
+          "count": 3,
           "weekday": 6
         }
       ],
       [
         {
           "date": "2026-03-01",
-          "count": 14,
+          "count": 15,
           "weekday": 0
         },
         {
@@ -900,7 +899,7 @@
       [
         {
           "date": "2026-06-14",
-          "count": 16,
+          "count": 4,
           "weekday": 0
         },
         {
@@ -994,7 +993,7 @@
         },
         {
           "date": "2026-07-02",
-          "count": 10,
+          "count": 2,
           "weekday": 4
         },
         {
@@ -1374,14 +1373,14 @@
         },
         {
           "date": "2026-09-12",
-          "count": 1,
+          "count": 0,
           "weekday": 6
         }
       ],
       [
         {
           "date": "2026-09-13",
-          "count": 5,
+          "count": 0,
           "weekday": 0
         },
         {
@@ -1391,7 +1390,7 @@
         },
         {
           "date": "2026-09-15",
-          "count": 8,
+          "count": 0,
           "weekday": 2
         },
         {
@@ -1956,16 +1955,21 @@
         },
         {
           "date": "2026-12-31",
-          "count": 5,
+          "count": 6,
           "weekday": 4
+        },
+        {
+          "date": "2027-01-01",
+          "count": 4,
+          "weekday": 5
         }
       ]
     ]
   },
   "repos": {
-    "total": 138,
-    "public": 80,
-    "private": 58,
+    "total": 135,
+    "public": 79,
+    "private": 56,
     "stars": 8,
     "forks": 0,
     "publicLanguages": [
@@ -2332,34 +2336,6 @@
           },
           {
             "size": 359,
-            "node": {
-              "name": "HTML"
-            }
-          }
-        ]
-      },
-      {
-        "edges": [
-          {
-            "size": 289464,
-            "node": {
-              "name": "TypeScript"
-            }
-          },
-          {
-            "size": 5395,
-            "node": {
-              "name": "CSS"
-            }
-          },
-          {
-            "size": 1476,
-            "node": {
-              "name": "JavaScript"
-            }
-          },
-          {
-            "size": 999,
             "node": {
               "name": "HTML"
             }
